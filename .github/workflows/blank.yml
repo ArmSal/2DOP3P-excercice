@@ -1,0 +1,24 @@
+name: CI Workflow
+
+on: [push]
+
+jobs:
+  build-stage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: partie build
+        run: echo "partie build"
+
+  test-stage:
+    needs: build-stage
+    runs-on: ubuntu-latest
+    steps:
+      - name: partie test
+        run: echo "partie test"
+
+  deploy-stage:
+    needs: test-stage
+    runs-on: ubuntu-latest
+    steps:
+      - name: partie deploy
+        run: echo "partie deploy"
